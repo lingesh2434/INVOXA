@@ -6,6 +6,7 @@ import altair as alt
 
 from datetime import datetime
 from navigation import render_navigation
+from database.db import create_tables
 
 
 # ==========================================
@@ -268,6 +269,15 @@ hr {
 # ==========================================
 
 render_navigation()
+
+
+# ==========================================
+# INITIALIZE DATABASE
+# ==========================================
+
+# Create the database and required tables on first launch.
+# Existing database records are preserved; no sample data is inserted.
+create_tables()
 
 
 # ==========================================

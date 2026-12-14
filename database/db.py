@@ -1,6 +1,7 @@
 import sqlite3
 import os
 
+# Database location
 DB_PATH = os.path.join(
     os.path.dirname(__file__),
     "mohan_coolbar.db"
@@ -23,7 +24,7 @@ def create_tables():
         cursor.execute("PRAGMA foreign_keys = OFF")
         connection.execute("BEGIN")
 
-        # Products table.
+        # Products table
         cursor.execute("""
             CREATE TABLE IF NOT EXISTS products (
                 product_id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -41,11 +42,13 @@ def create_tables():
             FROM sqlite_master
             WHERE type = 'table' AND name = 'products'
         """)
+
         table_row = cursor.fetchone()
         table_sql = table_row[0] if table_row else ""
 
         # Remove the old single-column UNIQUE restriction, if present.
         if "product_name TEXT NOT NULL UNIQUE" in table_sql:
+
             cursor.execute("""
                 CREATE TABLE products_new (
                     product_id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -65,7 +68,11 @@ def create_tables():
                     INSERT INTO products_new
                     (product_id, product_name, category, brand, is_active)
                     SELECT
-                        product_id, product_name, category, brand, is_active
+                        product_id,
+                        product_name,
+                        category,
+                        brand,
+                        is_active
                     FROM products
                 """)
             else:
@@ -73,14 +80,19 @@ def create_tables():
                     INSERT INTO products_new
                     (product_id, product_name, category, is_active)
                     SELECT
-                        product_id, product_name, category, is_active
+                        product_id,
+                        product_name,
+                        category,
+                        is_active
                     FROM products
                 """)
 
             cursor.execute("DROP TABLE products")
-            cursor.execute("ALTER TABLE products_new RENAME TO products")
+            cursor.execute(
+                "ALTER TABLE products_new RENAME TO products"
+            )
 
-        # Product variants table.
+        # Product variants table
         cursor.execute("""
             CREATE TABLE IF NOT EXISTS product_variants (
                 variant_id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -94,7 +106,7 @@ def create_tables():
             )
         """)
 
-        # Customers table.
+        # Customers table
         cursor.execute("""
             CREATE TABLE IF NOT EXISTS customers (
                 customer_id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -105,7 +117,7 @@ def create_tables():
             )
         """)
 
-        # Customer billing history.
+        # Customer billing history
         cursor.execute("""
             CREATE TABLE IF NOT EXISTS bills (
                 bill_id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -123,7 +135,7 @@ def create_tables():
             )
         """)
 
-        # Individual items belonging to each bill.
+        # Individual items belonging to each bill
         cursor.execute("""
             CREATE TABLE IF NOT EXISTS bill_items (
                 item_id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -140,37 +152,44 @@ def create_tables():
             )
         """)
 
-        # One editable business profile. The default shop name is
-        # Mohan Coolbar; the owner can change it later in Settings.
+        # Business profile table
+        # All business details are blank by default.
         cursor.execute("""
             CREATE TABLE IF NOT EXISTS business_profile (
                 business_id INTEGER PRIMARY KEY CHECK (business_id = 1),
-                business_name TEXT NOT NULL DEFAULT 'Mohan Coolbar',
+                business_name TEXT NOT NULL DEFAULT '',
                 phone_number TEXT DEFAULT '',
                 alternate_phone TEXT DEFAULT '',
                 address TEXT DEFAULT ''
             )
         """)
 
-        # Insert the default profile only if it does not already exist.
-        # Existing profile details are never overwritten on app startup.
+        # Create a blank business profile only if one does not exist.
+        # Existing business profile information is preserved.
         cursor.execute("""
             INSERT OR IGNORE INTO business_profile
-            (business_id, business_name, phone_number, alternate_phone, address)
-            VALUES (1, 'Mohan Coolbar', '', '', '')
+            (
+                business_id,
+                business_name,
+                phone_number,
+                alternate_phone,
+                address
+            )
+            VALUES (1, '', '', '', '')
         """)
 
         connection.commit()
 
+        # Check foreign key integrity.
         cursor.execute("PRAGMA foreign_key_check")
         errors = cursor.fetchall()
 
         if errors:
             raise Exception(f"Foreign key errors: {errors}")
 
-        print("Database upgraded successfully!")
+        print("Database initialized successfully!")
         print("Multiple brands/types are supported.")
-        print("Business profile table is ready.")
+        print("Blank business profile is ready.")
 
     except Exception:
         connection.rollback()
