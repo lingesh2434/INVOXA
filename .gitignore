@@ -38,3 +38,12 @@ app_before_dark_theme.py
 
 # Ignore Windows batch files
 *.bat
+
+# Ignore all SQLite database files
+*.db
+*.sqlite
+*.sqlite3
+
+# Ignore database backups
+*_backup*
+*_old_records*
