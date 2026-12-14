@@ -1,57 +1,126 @@
 # INVOXA
-### Smart Retail Billing & Management System
 
-A Python-based retail billing and management application built with **Streamlit** and **SQLite**.
+<p align="center">
+  <strong>Smart Retail Billing and Management System</strong>
+  <br>
+  Built with Python, Streamlit and SQLite.
+</p>
 
-INVOXA helps small businesses manage customers, products, monthly billing, and billing records through a simple, modern interface.
+<p align="center">
+  <img src="https://img.shields.io/badge/Python-3.x-blue?logo=python&logoColor=white" alt="Python">
+  <img src="https://img.shields.io/badge/Framework-Streamlit-FF4B4B?logo=streamlit&logoColor=white" alt="Streamlit">
+  <img src="https://img.shields.io/badge/Database-SQLite-003B57?logo=sqlite&logoColor=white" alt="SQLite">
+  <img src="https://img.shields.io/badge/Interface-Dark%20Theme-black" alt="Dark Theme">
+  <img src="https://img.shields.io/badge/Status-Active-success" alt="Project Status">
+</p>
 
 ---
 
-## Overview
+## About the Project
 
-INVOXA is designed to simplify everyday retail billing operations. It provides a centralised application for managing customer information, product details, generating bills, and viewing previous billing records.
+**INVOXA** is a Python-based retail billing and management application designed to simplify everyday shop operations.
 
-The application features a minimal dark interface and supports Tamil text in generated PDF bills.
+The application provides a centralized interface for managing customers, products, billing records, and business information.
 
-## Features
+It uses Streamlit for the user interface and SQLite for local data storage. It also supports PDF bill generation, including Tamil text rendering.
+
+The goal of INVOXA is to make routine retail billing and record management simpler, more organized, and accessible.
+
+---
+
+## Key Features
 
 ### 1. Dashboard
-- View active customer and product counts.
-- Monitor total bills and recorded revenue.
-- View product category information.
-- Access recent billing activity.
+- Overview of business activity.
+- Active customer count.
+- Active product count.
+- Total bills generated.
+- Total recorded revenue.
+- Monthly revenue visualization.
+- Recent billing activity.
 
 ### 2. Billing Management
-- Create monthly customer bills.
+- Create customer bills.
 - Select registered customers.
-- Add products and their variants.
-- Calculate item and bill totals automatically.
-- Support multiple bill sections.
+- Add products from the product database.
+- Enter billing items and quantities.
+- Support billing sections.
+- Calculate item totals and section totals.
+- Calculate the grand total.
+- Include previous balance information.
 - Generate downloadable PDF bills.
+- Support Tamil and English text in bills.
 
 ### 3. Customer Management
 - Register new customers.
-- View and search customer records.
+- View registered customers.
+- Search customer records.
 - Edit customer information.
-- Deactivate customers.
+- Deactivate customer records.
 
 ### 4. Product Management
-- Add and manage products.
-- Organise products by category.
-- Manage brands and product types.
-- Configure product variants and prices.
+- Add products.
+- Organize products by category.
+- Manage brand or product type.
+- Add product variants.
+- Set prices for product variants.
+- View and manage product records.
 
 ### 5. Bill History
 - View previously generated bills.
-- Search and filter billing records.
+- Filter bills by customer.
+- Filter by billing month and year.
 - View individual bill details.
-- Download previous bills as PDFs.
+- Review purchased items.
+- Download previous bills as PDF.
+- Delete bill records.
 
 ### 6. Business Profile & Settings
 - Configure business name.
-- Add primary and alternate phone numbers.
+- Set primary phone number.
+- Set alternate phone number.
 - Add an optional business address.
-- Display business information on customer bills.
+- Use saved business information in generated PDF bills.
+
+---
+
+## Screenshots
+
+### Dashboard
+
+The dashboard provides a quick overview of business performance and recent billing activity.
+
+![INVOXA Dashboard](Screenshots/Dashboard.png)
+
+### Billing Management
+
+Create bills, manage billing items, and generate PDF invoices.
+
+![Billing Management](Screenshots/Billing%20Management.png)
+
+### Customer Management
+
+Register, search, edit, and manage customer records.
+
+![Customer Management](Screenshots/Customer%20management.png)
+
+### Product Management
+
+Manage product categories, brands, variants, and prices.
+
+![Product Management](Screenshots/Product%20management.png)
+
+### Bill History
+
+Access previous bills, review billing details, and download PDF copies.
+
+![Bill History](Screenshots/Bill%20History.png)
+
+### Business Profile & Settings
+
+Configure the business details displayed on customer bills.
+
+![Business Profile and Settings](Screenshots/Business%20Profile%20%26%20Settings.png)
 
 ---
 
@@ -59,20 +128,21 @@ The application features a minimal dark interface and supports Tamil text in gen
 
 | Technology | Purpose |
 |---|---|
-| Python | Application logic |
-| Streamlit | User interface |
-| SQLite | Local database |
-| Pandas | Data handling |
-| FPDF | PDF bill generation |
+| Python | Application development |
+| Streamlit | Web application interface |
+| SQLite | Local database management |
+| Pandas | Tabular data handling |
 | Altair | Dashboard charts |
-| Noto Sans Fonts | Tamil and text rendering |
+| FPDF | PDF bill generation |
+| Noto Sans Fonts | Unicode and Tamil font rendering |
+| Git & GitHub | Version control and source code hosting |
 
 ---
 
 ## Project Structure
 
 ```text
-INVOXA/
+smart_shop_billing/
 │
 ├── .streamlit/
 │   └── config.toml
@@ -82,9 +152,14 @@ INVOXA/
 │   ├── db.py
 │   ├── billing_manager.py
 │   ├── customer_manager.py
-│   └── product_manager.py
+│   ├── product_manager.py
+│   └── mohan_coolbar.db
 │
 ├── Fonts/
+│   ├── NotoSans-Bold.ttf
+│   ├── NotoSans-Regular.ttf
+│   ├── NotoSansTamil-Regular.ttf
+│   └── NotoSansTamilUI-Regular.ttf
 │
 ├── pages/
 │   ├── 1_Billing_Management.py
@@ -93,61 +168,75 @@ INVOXA/
 │   ├── 4_Bill_History.py
 │   └── 5_Business_Profile.py
 │
+├── Screenshots/
+│   ├── Dashboard.png
+│   ├── Billing Management.png
+│   ├── Customer management.png
+│   ├── Product management.png
+│   ├── Bill History.png
+│   └── Business Profile & Settings.png
+│
 ├── app.py
 ├── navigation.py
 ├── customer_app.py
 ├── products.py
-├── README.md
-└── .gitignore
+├── .gitignore
+└── README.md
 ```
 
 ---
 
-## Installation Guide
+## Installation and Setup
 
-### Prerequisites
+Follow these steps to run INVOXA locally.
 
-- Python 3.10 or later
-- Git
-- Visual Studio Code (recommended)
-
-### Step 1 — Clone the Repository
+### 1. Clone the Repository
 
 ```bash
 git clone https://github.com/lingesh2434/INVOXA.git
 ```
 
-### Step 2 — Open the Project Folder
+### 2. Navigate to the Project Directory
 
 ```bash
 cd INVOXA
 ```
 
-### Step 3 — Create a Virtual Environment
+### 3. Create a Virtual Environment
 
 ```bash
 python -m venv venv
 ```
 
-Activate it on Windows:
+### 4. Activate the Virtual Environment
 
-```bash
+**Windows PowerShell:**
+
+```powershell
+.\venv\Scripts\Activate.ps1
+```
+
+**Windows Command Prompt:**
+
+```cmd
 venv\Scripts\activate
 ```
 
-### Step 4 — Install Dependencies
+### 5. Install Dependencies
 
 ```bash
 pip install streamlit pandas altair fpdf2
 ```
 
-### Step 5 — Run the Application
+If the project includes additional dependencies for Tamil PDF text shaping, install those as required by the application environment.
+
+### 6. Run the Application
 
 ```bash
 streamlit run app.py
 ```
 
-The application will open in your browser at:
+The application will open in your browser, usually at:
 
 ```text
 http://localhost:8501
@@ -159,56 +248,66 @@ http://localhost:8501
 
 INVOXA uses SQLite for local data storage.
 
-- The database is initialised when the application starts.
-- A fresh installation starts without existing customer, product, or billing records.
-- Users can configure their own business information.
-- Local database files and private business records are excluded from Git tracking.
+The database manages the following records:
 
-**Important:** The application stores data locally. Back up your database file regularly to protect business records.
+- Products
+- Product variants
+- Customers
+- Bills
+- Bill items
+- Business profile information
+
+### Database Initialization
+
+- The database is initialized when the application starts.
+- Missing database tables are created automatically.
+- Existing customer, product, and billing records are not intentionally replaced during normal initialization.
+- Business information can be configured through Business Profile & Settings.
+
+**Important:** INVOXA stores business data locally. Back up the database file regularly to protect important records.
 
 ---
 
 ## User Interface
 
-### 1. Dashboard
-Provides a quick overview of business activity, including customers, products, bills, and revenue.
+INVOXA follows a minimal dark interface design.
 
-![INVOXA Dashboard](Screenshots/Dashboard.png)
+### Design Highlights
 
-### 2. Billing Management
-Create customer bills, add products, calculate totals, and generate PDF invoices.
+- Dark background.
+- Charcoal interface elements.
+- Subtle borders.
+- Clear typography.
+- Minimal visual distractions.
+- Consistent navigation across application pages.
 
-![Billing Management](Screenshots/Billing%20Management.png)
+The interface is designed to keep everyday billing and management tasks straightforward.
 
-### 3. Customer Management
-Register customers and manage their contact information.
-
-![Customer Management](Screenshots/Customer%20management.png)
-
-### 4. Product Management
-Manage products, categories, brands, variants, and prices.
-
-![Product Management](Screenshots/Product%20management.png)
-
-### 5. Bill History
-View previous bills and access downloadable PDF invoices.
-
-![Bill History](Screenshots/Bill%20History.png)
-
-### 6. Business Profile & Settings
-Configure your business name, phone numbers, and optional address for customer invoices.
-
-![Business Profile & Settings](Screenshots/Business%20Profile%20%26%20Settings.png)
 ---
 
 ## Future Enhancements
 
-Potential improvements include:
+The following features may be considered for future versions:
 
-- Business analytics and advanced reports.
-- Database backup and restore.
+- Payment management.
+- Business performance reports.
+- Database backup and restore functionality.
 - WhatsApp bill sharing.
-- Additional business management tools.
+- Staff management.
+- Multi-shop management.
+- Additional business analytics.
+
+These are planned enhancements and are not currently presented as implemented features.
+
+---
+
+## Important Notes
+
+- INVOXA is designed as a locally operated application.
+- The SQLite database stores business records on the local system.
+- The business name and contact details displayed on PDF bills are configurable.
+- The INVOXA software name is separate from the shop name displayed on customer bills.
+- Keep regular backups of the database.
 
 ---
 
@@ -218,8 +317,14 @@ Potential improvements include:
 
 GitHub: [@lingesh2434](https://github.com/lingesh2434)
 
+Project Repository: [INVOXA](https://github.com/lingesh2434/INVOXA)
+
 ---
 
-## License
-
-This project is available as an open-source project. Licensing terms can be added as the project evolves.
+<p align="center">
+  <strong>INVOXA</strong>
+  <br>
+  Intelligence. Beyond Expectations.
+  <br><br>
+  Built with Python and Streamlit.
+</p>
